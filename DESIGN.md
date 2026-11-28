@@ -55,6 +55,7 @@ Barlow (SemiBold 600, Bold 700) für Headlines und Key Numbers, Inter (400, 500,
 | Token | Größe | Gewicht | Zeilenhöhe | Farbe | Einsatz |
 | --- | --- | --- | --- | --- | --- |
 | `text-display` | 56–96px | Barlow 700 | 1.0 | MG Blue (Zahl) / MG Grey (Aussage) | Key Numbers, Kernaussagen |
+| `text-hero` | 40–96px | Barlow 700 | 1.05 | MG Grey | Hero-Kernaussage (H1 der Startseite) |
 | `text-h1` | 32–40px | Barlow 700 | 1.2 | MG Grey | Seitentitel |
 | `text-h2` | 24–28px | Barlow 600 | 1.2 | Near Black | Abschnittsüberschriften |
 | `text-h3` | 18–20px | Barlow 600 | 1.3 | MG Grey | Unterabschnitte |
@@ -65,7 +66,7 @@ Barlow (SemiBold 600, Bold 700) für Headlines und Key Numbers, Inter (400, 500,
 
 - Fließtext immer linksbündig, nie zentriert.
 - Key Numbers: Zahl in MG Blue auf Weiß, Beschriftung darunter als Label in MG Grey.
-- Der Hero-H1 darf über die Skala hinaus in `text-display` gesetzt werden (Kernaussage), Farbe MG Grey.
+- Der Hero-H1 der Startseite steht in `text-hero` (über der CI-Skala von 40px, bewusst als Kernaussage), Farbe MG Grey.
 
 ## 4. Abstände und Raster
 

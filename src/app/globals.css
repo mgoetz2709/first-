@@ -26,6 +26,8 @@
   /* ---- Typografische Skala ---- */
   --text-display: clamp(3.5rem, 2.25rem + 5.5vw, 6rem); /* Key Numbers, 56–96px */
   --text-display--line-height: 1;
+  --text-hero: clamp(2.5rem, 1.25rem + 5.6vw, 6rem); /* Hero-Kernaussage, 40–96px */
+  --text-hero--line-height: 1.05;
   --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.5rem); /* 32–40px */
   --text-h1--line-height: 1.2;
   --text-h2: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); /* 24–28px */
@@ -138,7 +140,12 @@
   .mg-highlight {
     background: var(--color-light-grey);
     border-left: 4px solid var(--color-mg-blue);
-    padding: var(--spacing-space-5) var(--spacing-space-6);
+    padding: var(--spacing-space-5);
+  }
+  @media (min-width: 768px) {
+    .mg-highlight {
+      padding: var(--spacing-space-5) var(--spacing-space-6);
+    }
   }
 
   /* Slash-Liste: der blaue Slash als Aufzählungszeichen. */

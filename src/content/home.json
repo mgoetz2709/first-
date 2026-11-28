@@ -6,6 +6,19 @@
     "primaryCta": { "label": "Erstgespräch vereinbaren", "href": "/kontakt" },
     "secondaryCta": { "label": "Ansatz kennenlernen", "href": "/ansatz" }
   },
+  "keyNumbers": {
+    "_hinweis": "Neue Mikrotexte (Redesign), Freigabe ausstehend. Werte aus vorhandenen Texten: 2011 = hero.eyebrow, 12 = ueber-mich.json.",
+    "items": [
+      { "value": 2011, "from": 2000, "label": "Interim Manager seit" },
+      { "value": 12, "label": "Jahre in leitenden Positionen bei O2/Telefónica" },
+      { "value": 0, "label": "Jahre Erfahrung", "placeholder": "[Platzhalter: 15+ oder 25+ – Angabe klären]" }
+    ]
+  },
+  "sectionLabels": {
+    "_hinweis": "Neue Mikrotexte (Redesign), Freigabe ausstehend.",
+    "pillars": "Prinzipien",
+    "intro": "Haltung"
+  },
   "pillars": [
     {
       "title": "Substanz statt Marketing-Sprech",
