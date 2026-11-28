@@ -20,7 +20,7 @@ Die Werte 2011 und 12 stammen aus vorhandenen Texten (Hero-Eyebrow und Über mic
 ## 3. Textstellen zur Entscheidung
 
 1. **Erfahrungsangabe: erledigt.** 25+ Jahre gesamt, davon 15+ als Interim Manager. Meta-Beschreibung (`site.json`) und Startseiten-Einleitung (`home.json`) sind angepasst, alle übrigen Stellen waren bereits stimmig.
-2. **Domain:** Website, Sitemap und E-Mails auf `.net`; CI-Footer und Visitenkarte auf `.com`. Umgesetzt mit `.net`.
+2. **Domain: erledigt.** `markusgoetz.net` ist die richtige Domain; die Website nutzt sie bereits durchgehend. `.com` ging beim Umzug von Jimdo verloren. Außerhalb der Website stehen noch `.com`-Angaben: CI-Guide (Footer, E-Mail-Signatur), Visitenkarte 2017 und die Notion-Seite „MGIM Corporate Identity — Referenz“.
 3. **Namensschreibweise:** „Goetz“ (Site-Name, Impressum, strukturierte Daten) vs. „Götz“ (Testimonials, CI-Guide).
 4. **Telefónica / Telefonica:** beide Schreibweisen in den Texten.
 5. **AI vs. KI:** die Seite schreibt durchgehend „AI-Transformation“, das Briefing „KI-Transformation“.
