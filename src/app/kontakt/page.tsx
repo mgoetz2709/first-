@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
+import SectionIntro from "@/components/ui/SectionIntro";
 import kontakt from "@/content/kontakt.json";
 
 export const metadata: Metadata = {
@@ -21,14 +22,13 @@ export default function KontaktPage() {
         />
       </Section>
 
-      <Section id="formular">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-xl font-semibold text-ink-900">{kontakt.form.heading}</h2>
-          <p className="mt-2 text-sm text-foreground-muted">{kontakt.form.body}</p>
-          <div className="mt-8">
+      <Section id="formular" className="!pt-0">
+        <SectionIntro number="01" heading={kontakt.form.heading}>
+          <p className="text-near-black">{kontakt.form.body}</p>
+          <div className="mt-space-7">
             <ContactForm />
           </div>
-        </div>
+        </SectionIntro>
       </Section>
     </>
   );

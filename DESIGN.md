@@ -23,7 +23,7 @@ Regeln:
 - Höchstens 3 Palettenfarben pro Layoutelement.
 - Keine Verläufe, keine Drop Shadows, keine dekorativen Rahmen, keine Clip Art.
 - Höchstens ein dunkler Abschnitt pro Seite: der Abschluss-CTA in MG Grey, dort das weiße Logo.
-- Keine Hex-Werte in Komponenten, nur Tokens. Die `ink-*`/`accent-*`-Klassen sind Übergangs-Aliase und werden entfernt.
+- Keine Hex-Werte in Komponenten, nur Tokens. Die Aliase `ink-100`, `surface` und `foreground-muted` existieren nur für das unveränderte `LogoBand.tsx`.
 
 ## 2. Kontrast (WCAG 2.1 AA, berechnet)
 

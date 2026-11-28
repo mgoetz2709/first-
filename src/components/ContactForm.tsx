@@ -49,7 +49,7 @@ export default function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-sm border-l-4 border-accent-500 bg-ink-100 p-6 text-sm text-ink-900"
+        className="mg-highlight text-near-black"
       >
         {kontakt.form.successMessage}
       </div>
@@ -57,10 +57,10 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-space-5" noValidate>
+      <div className="grid gap-space-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium text-ink-900">
+          <label htmlFor="name" className="text-body-sm font-semibold text-near-black">
             {fields.name} *
           </label>
           <input
@@ -69,11 +69,11 @@ export default function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none"
+            className="mt-space-2 min-h-12 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black focus:border-deep-blue"
           />
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-medium text-ink-900">
+          <label htmlFor="email" className="text-body-sm font-semibold text-near-black">
             {fields.email} *
           </label>
           <input
@@ -82,13 +82,13 @@ export default function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none"
+            className="mt-space-2 min-h-12 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black focus:border-deep-blue"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="company" className="text-sm font-medium text-ink-900">
+        <label htmlFor="company" className="text-body-sm font-semibold text-near-black">
           {fields.company}
         </label>
         <input
@@ -96,19 +96,19 @@ export default function ContactForm() {
           name="company"
           type="text"
           autoComplete="organization"
-          className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none"
+          className="mt-space-2 min-h-12 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black focus:border-deep-blue"
         />
       </div>
 
       <div>
-        <label htmlFor="offerInterest" className="text-sm font-medium text-ink-900">
+        <label htmlFor="offerInterest" className="text-body-sm font-semibold text-near-black">
           {fields.offerInterest}
         </label>
         <select
           id="offerInterest"
           name="offerInterest"
           defaultValue=""
-          className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none"
+          className="mt-space-2 min-h-12 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black focus:border-deep-blue"
         >
           <option value="">{fields.offerInterestPlaceholder}</option>
           {offers.items.map((offer) => (
@@ -121,7 +121,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="preferredTime" className="text-sm font-medium text-ink-900">
+        <label htmlFor="preferredTime" className="text-body-sm font-semibold text-near-black">
           {fields.preferredTime}
         </label>
         <input
@@ -129,12 +129,12 @@ export default function ContactForm() {
           name="preferredTime"
           type="text"
           placeholder={fields.preferredTimePlaceholder}
-          className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 placeholder:text-foreground-muted focus:border-ink-900 focus:outline-none"
+          className="mt-space-2 min-h-12 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black placeholder:text-mg-grey focus:border-deep-blue"
         />
       </div>
 
       <div>
-        <label htmlFor="message" className="text-sm font-medium text-ink-900">
+        <label htmlFor="message" className="text-body-sm font-semibold text-near-black">
           {fields.message} *
         </label>
         <textarea
@@ -142,31 +142,31 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          className="mt-1.5 w-full rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none"
+          className="mt-space-2 w-full border border-mg-grey bg-white px-space-3 py-space-3 text-body text-near-black focus:border-deep-blue"
         />
       </div>
 
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-space-3">
         <input
           id="consent"
           name="consent"
           type="checkbox"
           required
-          className="mt-1 h-4 w-4 shrink-0 rounded-sm border-ink-300"
+          className="mt-1 h-5 w-5 shrink-0 accent-deep-blue"
         />
-        <label htmlFor="consent" className="text-sm text-foreground-muted">
+        <label htmlFor="consent" className="text-body-sm text-near-black">
           {fields.consent}{" "}
-          <Link href="/datenschutz" className="underline underline-offset-2 hover:text-ink-900">
+          <Link href="/datenschutz" className="text-deep-blue underline underline-offset-2 hover:text-near-black">
             {fields.consentLinkLabel}
           </Link>{" "}
           {fields.consentSuffix}
         </label>
       </div>
 
-      <p className="text-xs text-foreground-muted">{kontakt.form.responseTimeText}</p>
+      <p className="text-caption text-mg-grey">{kontakt.form.responseTimeText}</p>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="border-l-4 border-red-700 pl-space-3 text-body-sm font-semibold text-red-700">
           {kontakt.form.errorMessage}
         </p>
       )}

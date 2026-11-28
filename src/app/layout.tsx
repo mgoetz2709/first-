@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" className={`${fontVariables} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-surface text-foreground">
+      <body className="flex min-h-full flex-col bg-white text-near-black">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
