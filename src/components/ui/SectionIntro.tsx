@@ -14,7 +14,7 @@ export default function SectionIntro({
   children,
 }: {
   number?: string;
-  label: string;
+  label?: string;
   heading?: string;
   level?: "h1" | "h2";
   children?: ReactNode;
@@ -25,7 +25,13 @@ export default function SectionIntro({
       <p className="mg-label md:col-span-4">
         {number && (
           <>
-            <span className="tabular-nums">{number}</span> <Slash className="mx-1" />{" "}
+            <span className="tabular-nums">{number}</span>
+            {label && (
+              <>
+                {" "}
+                <Slash className="mx-1" />{" "}
+              </>
+            )}
           </>
         )}
         {label}

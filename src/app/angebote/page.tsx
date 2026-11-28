@@ -3,6 +3,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import StageTimeline from "@/components/StageTimeline";
 import OfferCard from "@/components/OfferCard";
+import SectionIntro from "@/components/ui/SectionIntro";
 import offers from "@/content/offers.json";
 
 export const metadata: Metadata = {
@@ -23,43 +24,41 @@ export default function AngebotePage() {
           subheading={offers.hero.subheading}
           level="h1"
         />
-        <p className="mt-6 max-w-2xl rounded-sm border-l-4 border-accent-500 bg-ink-100 px-5 py-4 text-sm text-ink-900">
-          {offers.priceNote}
-        </p>
+        <div className="mt-space-7 grid md:grid-cols-12 md:gap-space-6">
+          <p className="mg-highlight text-body-sm text-near-black md:col-span-8 md:col-start-5">
+            {offers.priceNote}
+          </p>
+        </div>
       </Section>
 
-      <Section>
-        <SectionHeading
-          eyebrow="Weg 1"
-          heading="Klassisches Interim Management"
-          subheading="Sie brauchen jemanden, der Verantwortung übernimmt und liefert – unabhängig von AI."
-          level="h2"
-        />
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Section className="!pt-0">
+        <SectionIntro number="01" label="Weg 1" heading="Klassisches Interim Management">
+          <p className="text-near-black">
+            Sie brauchen jemanden, der Verantwortung übernimmt und liefert – unabhängig von AI.
+          </p>
+        </SectionIntro>
+        <ul className="mt-space-6">
           {interimOffers.map((offer) => (
             <OfferCard key={offer.slug} offer={offer} />
           ))}
-        </div>
+        </ul>
       </Section>
 
-      <Section muted>
-        <SectionHeading
-          eyebrow="Weg 2"
-          heading="AI-Transformation – die Produkttreppe"
-          subheading="Jedes Angebot deckt einen Abschnitt des AI Transformation Playbooks ab – von der ersten Diagnose bis zur laufenden Partnerschaft."
-          level="h2"
-        />
-        <div className="mt-8">
+      <Section className="!pt-0">
+        <SectionIntro number="02" label="Weg 2" heading="AI-Transformation – die Produkttreppe">
+          <p className="text-near-black">
+            Jedes Angebot deckt einen Abschnitt des AI Transformation Playbooks ab – von der
+            ersten Diagnose bis zur laufenden Partnerschaft.
+          </p>
+        </SectionIntro>
+        <div className="mt-space-7">
           <StageTimeline />
         </div>
-      </Section>
-
-      <Section>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-space-7">
           {aiOffers.map((offer) => (
             <OfferCard key={offer.slug} offer={offer} />
           ))}
-        </div>
+        </ul>
       </Section>
     </>
   );

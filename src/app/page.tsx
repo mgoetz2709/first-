@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/Button";
 import ClosingCta from "@/components/ui/ClosingCta";
 import KeyNumber from "@/components/ui/KeyNumber";
 import SectionIntro from "@/components/ui/SectionIntro";
+import NumberedRows from "@/components/ui/NumberedRows";
 import home from "@/content/home.json";
 
 export const metadata: Metadata = {
@@ -108,27 +109,7 @@ export default function Home() {
       {/* 01 Prinzipien: Zeilen statt Karten */}
       <Section>
         <SectionIntro number="01" label={home.sectionLabels.pillars} />
-        <ol className="mt-space-6">
-          {home.pillars.map((pillar, i) => (
-            <li
-              key={pillar.title}
-              className="grid gap-space-3 border-t border-light-grey py-space-6 first:border-t-0 md:grid-cols-12 md:gap-space-6"
-            >
-              <span
-                aria-hidden="true"
-                className="font-headline text-h2 font-semibold text-mg-blue tabular-nums md:col-span-1"
-              >
-                {i + 1}
-              </span>
-              <h2 className="font-headline text-h3 font-semibold text-mg-grey md:col-span-4 lg:col-span-3">
-                {pillar.title}
-              </h2>
-              <p className="text-near-black md:col-span-7 lg:col-span-6 lg:col-start-6">
-                {pillar.body}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <NumberedRows items={home.pillars} headingLevel="h2" />
       </Section>
 
       {/* 02 Haltung: Kernaussage als Highlight-Box */}
