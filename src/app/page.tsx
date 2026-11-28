@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Section from "@/components/Section";
-import Container from "@/components/Container";
+import ClosingCta from "@/components/ui/ClosingCta";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import LogoBand from "@/components/LogoBand";
 import { LinkButton } from "@/components/Button";
@@ -151,21 +151,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <section className="bg-ink-900 py-20 text-white">
-        <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold sm:text-3xl">{home.finalCta.heading}</h2>
-            <p className="mt-3 max-w-xl text-ink-200">{home.finalCta.body}</p>
-          </div>
-          <LinkButton
-            href={home.finalCta.cta.href}
-            variant="secondary"
-            className="whitespace-nowrap border-white text-white hover:bg-white hover:text-ink-900"
-          >
-            {home.finalCta.cta.label}
-          </LinkButton>
-        </Container>
-      </section>
+      <ClosingCta heading={home.finalCta.heading} body={home.finalCta.body} cta={home.finalCta.cta} />
     </>
   );
 }

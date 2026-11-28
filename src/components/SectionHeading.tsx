@@ -1,8 +1,13 @@
+import Slash from "@/components/ui/Slash";
+
+/**
+ * Seiten- oder Abschnittsüberschrift. Immer linksbündig (DESIGN.md, Abschnitt 3);
+ * `align` bleibt aus Kompatibilitätsgründen erhalten, zentriert aber nicht mehr.
+ */
 export default function SectionHeading({
   eyebrow,
   heading,
   subheading,
-  align = "left",
   level = "h2",
 }: {
   eyebrow?: string;
@@ -12,22 +17,23 @@ export default function SectionHeading({
   level?: "h1" | "h2";
 }) {
   const Heading = level;
-  // H1 = MG Grey, H2 = Near Black (CI Guide, Typografische Skala)
-  const headingColor = level === "h1" ? "text-ink-600" : "text-ink-900";
 
   return (
-    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <div className="max-w-3xl">
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent-700">
+        <p className="mg-label">
+          <Slash className="mr-space-2" />
           {eyebrow}
         </p>
       )}
-      <Heading className={`mt-3 text-3xl font-semibold sm:text-4xl ${headingColor}`}>
+      <Heading
+        className={`mt-space-4 ${
+          level === "h1" ? "text-h1 font-bold text-mg-grey" : "text-h2 font-semibold text-near-black"
+        }`}
+      >
         {heading}
       </Heading>
-      {subheading && (
-        <p className="mt-4 text-lg text-foreground-muted">{subheading}</p>
-      )}
+      {subheading && <p className="mt-space-5 max-w-2xl text-body text-near-black">{subheading}</p>}
     </div>
   );
 }

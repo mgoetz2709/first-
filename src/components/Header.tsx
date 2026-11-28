@@ -13,8 +13,8 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-100 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
-      <Container className="flex h-18 items-center justify-between py-4">
+    <header className="sticky top-0 z-40 border-b border-light-grey bg-white">
+      <Container className="flex h-20 items-center justify-between gap-space-6">
         <Link href="/" onClick={() => setMenuOpen(false)} className="shrink-0">
           <Image
             src="/brand/logo-color.png"
@@ -22,11 +22,11 @@ export default function Header() {
             width={226}
             height={90}
             priority
-            className="h-9 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
+        <nav className="hidden items-center gap-space-6 lg:flex" aria-label="Hauptnavigation">
           {site.primaryNav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -35,8 +35,8 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-sm font-medium transition-colors hover:text-accent-600 ${
-                  active ? "text-ink-900" : "text-foreground-muted"
+                className={`border-b-2 py-space-2 text-body-sm font-medium text-near-black transition-colors hover:text-deep-blue ${
+                  active ? "border-deep-blue" : "border-transparent"
                 }`}
               >
                 {item.label}
@@ -45,15 +45,15 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden md:block">
-          <LinkButton href="/kontakt" variant="primary" className="px-5 py-2.5">
+        <div className="hidden lg:block">
+          <LinkButton href="/kontakt" variant="primary">
             Erstgespräch vereinbaren
           </LinkButton>
         </div>
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-sm p-2 text-ink-900 md:hidden"
+          className="-mr-space-3 inline-flex h-12 w-12 items-center justify-center text-near-black lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
@@ -69,22 +69,22 @@ export default function Header() {
             aria-hidden="true"
           >
             {menuOpen ? (
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="square" />
             ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="square" />
             )}
           </svg>
         </button>
       </Container>
 
       {menuOpen && (
-        <div id="mobile-nav" className="border-t border-ink-100 bg-surface md:hidden">
-          <Container className="flex flex-col gap-1 py-4">
+        <div id="mobile-nav" className="border-t border-light-grey bg-white lg:hidden">
+          <Container className="flex flex-col py-space-4">
             {site.primaryNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-sm px-2 py-3 text-base font-medium text-ink-900 hover:bg-ink-50"
+                className="border-b border-light-grey py-space-4 text-body font-medium text-near-black hover:text-deep-blue"
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
@@ -93,7 +93,7 @@ export default function Header() {
             <LinkButton
               href="/kontakt"
               variant="primary"
-              className="mt-3 w-full"
+              className="mt-space-5 w-full"
               onClick={() => setMenuOpen(false)}
             >
               Erstgespräch vereinbaren

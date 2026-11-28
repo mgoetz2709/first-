@@ -1,4 +1,4 @@
-import Container from "@/components/Container";
+import ClosingCta from "@/components/ui/ClosingCta";
 import Section from "@/components/Section";
 import StageTimeline from "@/components/StageTimeline";
 import { LinkButton } from "@/components/Button";
@@ -80,26 +80,11 @@ export default function OfferDetailView({ offer }: { offer: Offer }) {
         </div>
       </Section>
 
-      <section className="bg-ink-900 py-20 text-white">
-        <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold sm:text-3xl">
-              Interesse an {offer.name}?
-            </h2>
-            <p className="mt-3 max-w-xl text-ink-200">
-              Jedes Angebot wird individuell nach einem Erstgespräch zugeschnitten —
-              ganz ohne Verpflichtung.
-            </p>
-          </div>
-          <LinkButton
-            href={offer.ctaHref}
-            variant="secondary"
-            className="whitespace-nowrap border-white text-white hover:bg-white hover:text-ink-900"
-          >
-            {offer.ctaLabel}
-          </LinkButton>
-        </Container>
-      </section>
+      <ClosingCta
+        heading={`Interesse an ${offer.name}?`}
+        body="Jedes Angebot wird individuell nach einem Erstgespräch zugeschnitten — ganz ohne Verpflichtung."
+        cta={{ label: offer.ctaLabel, href: offer.ctaHref }}
+      />
     </>
   );
 }

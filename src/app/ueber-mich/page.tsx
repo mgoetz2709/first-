@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import { LinkButton } from "@/components/Button";
-import Container from "@/components/Container";
+import ClosingCta from "@/components/ui/ClosingCta";
 import ueberMich from "@/content/ueber-mich.json";
 
 export const metadata: Metadata = {
@@ -83,21 +82,7 @@ export default function UeberMichPage() {
         </div>
       </Section>
 
-      <section className="bg-ink-900 py-20 text-white">
-        <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold sm:text-3xl">{ueberMich.cta.heading}</h2>
-            <p className="mt-3 max-w-xl text-ink-200">{ueberMich.cta.body}</p>
-          </div>
-          <LinkButton
-            href={ueberMich.cta.cta.href}
-            variant="secondary"
-            className="whitespace-nowrap border-white text-white hover:bg-white hover:text-ink-900"
-          >
-            {ueberMich.cta.cta.label}
-          </LinkButton>
-        </Container>
-      </section>
+      <ClosingCta heading={ueberMich.cta.heading} body={ueberMich.cta.body} cta={ueberMich.cta.cta} />
     </>
   );
 }
