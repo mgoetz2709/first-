@@ -1,7 +1,7 @@
 {
   "widgetLabel": "AI-Potenzial-Scout",
-  "widgetSubtitle": "KI-gestützte Demo · kein echtes Assessment",
-  "disclaimer": "Dieser Scout ist ein KI-gestützter Demo-Agent. Er zeigt beispielhaft, wie ein von Markus Goetz gebauter AI-Agent im Kundenkontext arbeitet — für eine echte Einschätzung folgt ein persönliches Gespräch.",
+  "widgetSubtitle": "AI-gestützte Demo · kein echtes Assessment",
+  "disclaimer": "Dieser Scout ist ein AI-gestützter Demo-Agent. Er zeigt beispielhaft, wie ein von Markus Goetz gebauter AI-Agent im Kundenkontext arbeitet — für eine echte Einschätzung folgt ein persönliches Gespräch.",
   "intro": "Wählen Sie Ihre Branche — der Scout stellt Ihnen 3-4 kurze Fragen und liefert danach erste AI-Ansatzpunkte für Ihr Unternehmen.",
   "industries": [
     { "id": "telekommunikation", "label": "Telekommunikation" },

@@ -108,17 +108,17 @@ export default function ChatWidget() {
       className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6"
     >
       {open && (
-        <div className="mb-4 flex h-[70vh] max-h-[620px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-md border border-ink-200 bg-surface shadow-xl">
-          <div className="flex items-center justify-between border-b border-ink-100 bg-ink-900 px-4 py-3 text-white">
+        <div className="mb-4 flex h-[70vh] max-h-[620px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden border border-mg-grey bg-white">
+          <div className="flex items-center justify-between bg-mg-grey px-space-4 py-space-3 text-white">
             <div>
-              <p className="text-sm font-semibold">{agentContent.widgetLabel}</p>
-              <p className="text-[11px] text-ink-300">{agentContent.widgetSubtitle}</p>
+              <p className="font-headline text-body font-semibold">{agentContent.widgetLabel}</p>
+              <p className="text-caption text-white">{agentContent.widgetSubtitle}</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Chat schließen"
-              className="rounded-sm p-1 text-ink-200 hover:text-white"
+              className="-mr-space-2 flex h-11 w-11 items-center justify-center text-white hover:text-light-grey"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -126,21 +126,21 @@ export default function ChatWidget() {
             </button>
           </div>
 
-          <p className="border-b border-ink-100 bg-ink-50 px-4 py-2 text-[11px] text-foreground-muted">
+          <p className="border-b border-light-grey bg-off-white px-space-4 py-space-2 text-caption text-mg-grey">
             {agentContent.disclaimer}
           </p>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+          <div ref={scrollRef} className="flex-1 space-y-space-3 overflow-y-auto px-space-4 py-space-4">
             {phase === "industry-select" && messages.length === 0 && (
               <div className="space-y-3">
-                <p className="text-sm text-ink-900">{agentContent.intro}</p>
+                <p className="text-body-sm text-near-black">{agentContent.intro}</p>
                 <div className="flex flex-col gap-2">
                   {agentContent.industries.map((industry) => (
                     <button
                       key={industry.id}
                       type="button"
                       onClick={() => selectIndustry(industry.label)}
-                      className="rounded-full border border-ink-300 px-3 py-1.5 text-left text-xs text-ink-700 hover:border-accent-500 hover:text-accent-600"
+                      className="min-h-11 border border-mg-grey px-space-3 py-space-2 text-left text-body-sm text-near-black hover:border-deep-blue hover:text-deep-blue"
                     >
                       {industry.label}
                     </button>
@@ -152,10 +152,10 @@ export default function ChatWidget() {
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`max-w-[85%] rounded-sm px-3 py-2 text-sm ${
+                className={`max-w-[85%] px-space-3 py-space-2 text-body-sm ${
                   message.role === "user"
-                    ? "ml-auto bg-ink-900 text-white"
-                    : "bg-ink-100 text-ink-900"
+                    ? "ml-auto bg-near-black text-white"
+                    : "bg-light-grey text-near-black"
                 }`}
               >
                 {message.content}
@@ -163,24 +163,24 @@ export default function ChatWidget() {
             ))}
 
             {loading && (
-              <div className="flex items-center gap-1 rounded-sm bg-ink-100 px-3 py-2 text-sm text-foreground-muted">
+              <div className="flex items-center gap-1 bg-light-grey px-space-3 py-space-2 text-body-sm text-mg-grey">
                 <span className="sr-only">Der Scout tippt</span>
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-400 [animation-delay:-0.2s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-400 [animation-delay:-0.1s]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-mg-grey motion-safe:animate-bounce [animation-delay:-0.2s]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-mg-grey motion-safe:animate-bounce [animation-delay:-0.1s]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-mg-grey motion-safe:animate-bounce" />
               </div>
             )}
 
             {notice && (
               <div className="space-y-2">
-                <p role="alert" className="rounded-sm bg-accent-100 px-3 py-2 text-xs text-accent-700">
+                <p role="alert" className="border-l-4 border-mg-blue bg-light-grey px-space-3 py-space-2 text-body-sm text-near-black">
                   {notice}
                 </p>
                 {terminal && (
                   <button
                     type="button"
                     onClick={handleRestart}
-                    className="text-xs font-medium text-ink-900 underline underline-offset-2 hover:text-accent-600"
+                    className="text-body-sm font-semibold text-deep-blue underline underline-offset-2 hover:text-near-black"
                   >
                     {agentContent.restartLabel}
                   </button>
@@ -190,7 +190,7 @@ export default function ChatWidget() {
           </div>
 
           {phase === "chat" && !terminal && (
-            <form onSubmit={handleSubmit} className="flex gap-2 border-t border-ink-100 p-3">
+            <form onSubmit={handleSubmit} className="flex gap-space-2 border-t border-light-grey p-space-3">
               <input
                 type="text"
                 value={input}
@@ -198,12 +198,12 @@ export default function ChatWidget() {
                 placeholder={agentContent.inputPlaceholder}
                 disabled={loading}
                 maxLength={300}
-                className="flex-1 rounded-sm border border-ink-300 bg-surface px-3 py-2 text-sm text-ink-900 focus:border-ink-900 focus:outline-none disabled:opacity-60"
+                className="min-h-11 min-w-0 flex-1 border border-mg-grey bg-white px-space-3 py-space-2 text-body-sm text-near-black focus:border-deep-blue disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={loading || input.trim().length === 0}
-                className="rounded-sm bg-ink-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-ink-800 disabled:opacity-50"
+                className="min-h-11 bg-deep-blue px-space-4 py-space-2 text-body-sm font-semibold text-white transition-colors hover:bg-near-black disabled:opacity-50"
               >
                 Senden
               </button>
@@ -211,47 +211,47 @@ export default function ChatWidget() {
           )}
 
           {/* E-Mail-Capture: bewusst als eigenes Element außerhalb des Chat-Flows (requirements.md). */}
-          <div className="border-t border-ink-100 px-4 py-2.5">
+          <div className="border-t border-light-grey px-space-4 py-space-3">
             {!emailOpen ? (
               <button
                 type="button"
                 onClick={() => setEmailOpen(true)}
-                className="text-xs font-medium text-ink-700 underline underline-offset-2 hover:text-accent-600"
+                className="text-body-sm font-semibold text-deep-blue underline underline-offset-2 hover:text-near-black"
               >
                 {agentContent.emailCapture.toggleLabel}
               </button>
             ) : emailStatus === "success" ? (
-              <p className="text-xs text-ink-900">{agentContent.emailCapture.successMessage}</p>
+              <p className="text-body-sm text-near-black">{agentContent.emailCapture.successMessage}</p>
             ) : (
-              <form onSubmit={handleEmailSubmit} className="space-y-2">
-                <p className="text-xs text-foreground-muted">{agentContent.emailCapture.body}</p>
+              <form onSubmit={handleEmailSubmit} className="space-y-space-2">
+                <p className="text-caption text-near-black">{agentContent.emailCapture.body}</p>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={agentContent.emailCapture.emailPlaceholder}
-                  className="w-full rounded-sm border border-ink-300 bg-surface px-3 py-1.5 text-xs text-ink-900 focus:border-ink-900 focus:outline-none"
+                  className="min-h-11 w-full border border-mg-grey bg-white px-space-3 py-space-2 text-body-sm text-near-black focus:border-deep-blue"
                 />
-                <label className="flex items-start gap-2 text-[11px] text-foreground-muted">
+                <label className="flex items-start gap-space-2 text-caption text-near-black">
                   <input
                     type="checkbox"
                     required
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-deep-blue"
                   />
                   {agentContent.emailCapture.consentLabel}
                 </label>
                 {emailStatus === "error" && (
-                  <p role="alert" className="text-[11px] text-accent-700">
+                  <p role="alert" className="text-caption font-semibold text-red-700">
                     {agentContent.emailCapture.errorMessage}
                   </p>
                 )}
                 <button
                   type="submit"
                   disabled={emailStatus === "submitting" || !consent}
-                  className="rounded-sm bg-ink-100 px-3 py-1.5 text-xs font-medium text-ink-900 hover:bg-ink-200 disabled:opacity-50"
+                  className="min-h-11 border border-near-black px-space-3 py-space-2 text-body-sm font-semibold text-near-black hover:border-deep-blue hover:text-deep-blue disabled:opacity-50"
                 >
                   {emailStatus === "submitting" ? "…" : agentContent.emailCapture.submitLabel}
                 </button>
@@ -266,7 +266,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "AI-Potenzial-Scout schließen" : "AI-Potenzial-Scout öffnen"}
-        className="ml-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink-900 text-white shadow-lg transition-transform hover:scale-105"
+        className="ml-auto flex h-14 w-14 items-center justify-center bg-near-black text-white outline outline-1 outline-white transition-colors hover:bg-deep-blue"
       >
         {open ? (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">

@@ -16,16 +16,16 @@ export default async function NewsletterBestaetigtPage({
 
   return (
     <Section>
-      <div className="max-w-xl">
-        <h1 className="text-3xl font-semibold text-ink-600 sm:text-4xl">
+      <div className="max-w-xl border-t border-mg-blue pt-space-6">
+        <h1 className="font-headline text-h1 font-bold text-mg-grey">
           {ok ? "Anmeldung bestätigt" : "Link ungültig oder abgelaufen"}
         </h1>
-        <p className="mt-4 text-foreground-muted">
+        <p className="mt-space-4 text-near-black">
           {ok
             ? "Vielen Dank — Ihre E-Mail-Adresse ist bestätigt. Markus Goetz meldet sich mit einer kurzen Rückmeldung zu Ihrer Situation."
             : "Dieser Bestätigungslink ist ungültig oder nicht mehr aktuell. Bitte fordern Sie über den AI-Potenzial-Scout auf der Startseite einen neuen Link an."}
         </p>
-        <div className="mt-8">
+        <div className="mt-space-6">
           <LinkButton href="/" variant="primary">
             Zur Startseite
           </LinkButton>

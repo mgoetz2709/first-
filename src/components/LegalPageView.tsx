@@ -16,20 +16,25 @@ export default function LegalPageView({
 }) {
   return (
     <Section>
-      <div className="max-w-2xl">
-        <h1 className="text-3xl font-semibold text-ink-600 sm:text-4xl">{heading}</h1>
-        <p className="mt-4 text-sm text-foreground-muted">{intro}</p>
+      <div className="max-w-3xl">
+        <h1 className="font-headline text-h1 font-bold text-mg-grey">{heading}</h1>
+        <p className="mt-space-4 text-body-sm text-near-black">{intro}</p>
+      </div>
 
-        <div className="mt-10 space-y-8">
-          {sections.map((section) => (
-            <div key={section.heading}>
-              <h2 className="text-lg font-semibold text-ink-900">{section.heading}</h2>
-              <p className="mt-2 whitespace-pre-line text-sm text-foreground-muted">
-                {section.body}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="mt-space-8 border-t border-mg-blue">
+        {sections.map((section) => (
+          <div
+            key={section.heading}
+            className="grid gap-space-3 border-b border-light-grey py-space-6 md:grid-cols-12 md:gap-space-6"
+          >
+            <h2 className="font-headline text-h3 font-semibold text-near-black md:col-span-4">
+              {section.heading}
+            </h2>
+            <p className="whitespace-pre-line text-body-sm text-near-black md:col-span-8">
+              {section.body}
+            </p>
+          </div>
+        ))}
       </div>
     </Section>
   );

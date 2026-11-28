@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
-import { LinkButton } from "@/components/Button";
-import Container from "@/components/Container";
-import { illustrations } from "@/components/illustrations";
+import ClosingCta from "@/components/ui/ClosingCta";
+import SectionIntro from "@/components/ui/SectionIntro";
 import erfolge from "@/content/erfolge.json";
 import testimonials from "@/content/testimonials.json";
 
@@ -11,6 +10,8 @@ export const metadata: Metadata = {
   title: "Erfolge",
   description: erfolge.hero.subheading,
 };
+
+const nr = (n: number) => String(n).padStart(2, "0");
 
 export default function ErfolgePage() {
   return (
@@ -22,97 +23,88 @@ export default function ErfolgePage() {
           subheading={erfolge.hero.subheading}
           level="h1"
         />
-        <p className="mt-8 max-w-2xl text-foreground-muted">{erfolge.intro.body}</p>
+        <div className="mt-space-6 grid md:grid-cols-12 md:gap-space-6">
+          <p className="text-near-black md:col-span-7 md:col-start-6">{erfolge.intro.body}</p>
+        </div>
       </Section>
 
-      <Section>
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground-muted">
-          {testimonials.heading}
-        </h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
+      {/* 01 Referenzen: Person links, Zitat rechts */}
+      <Section className="!pt-0">
+        <SectionIntro number="01" heading={testimonials.heading} />
+        <div className="mt-space-7 space-y-space-8">
           {testimonials.items.map((item) => (
             <figure
               key={item.id}
-              className="flex flex-col rounded-sm border-l-4 border-accent-500 bg-ink-100 p-6 sm:p-8"
+              className="grid gap-space-5 md:grid-cols-12 md:gap-space-6"
             >
-              <blockquote className="flex-1 space-y-3 text-sm text-ink-900">
-                {item.quote.split("\n\n").map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </blockquote>
-              <figcaption className="mt-6 border-t border-ink-200 pt-4">
-                <p className="font-semibold text-ink-900">{item.name}</p>
-                <p className="text-sm text-ink-900">{item.roleAtEngagement}</p>
-                <p className="text-sm text-ink-900">{item.roleToday}</p>
+              <figcaption className="md:col-span-4">
+                <p className="font-headline text-h3 font-semibold text-near-black">{item.name}</p>
+                <p className="mt-space-1 text-body-sm text-near-black">{item.roleAtEngagement}</p>
+                <p className="text-body-sm text-mg-grey">{item.roleToday}</p>
                 {item.linkedIn && (
                   <a
                     href={item.linkedIn}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-block text-sm text-accent-700 underline underline-offset-2 hover:text-accent-600"
+                    className="mt-space-3 inline-flex min-h-12 items-center text-body-sm font-semibold text-deep-blue underline decoration-1 underline-offset-4 hover:text-near-black"
                   >
                     LinkedIn-Profil
                   </a>
                 )}
               </figcaption>
+              <blockquote className="mg-highlight space-y-space-4 text-near-black md:col-span-8">
+                {item.quote.split("\n\n").map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </blockquote>
             </figure>
           ))}
         </div>
       </Section>
 
+      {/* 02 Fallbeispiele: Nummer statt Illustration, Ergebnis hervorgehoben */}
       <Section muted>
-        <div className="space-y-16">
-          {erfolge.caseStudies.map((study) => {
-            const Illustration = illustrations[study.illustration];
-            return (
-              <article
-                key={study.id}
-                className="grid gap-8 rounded-sm border border-ink-200 bg-surface p-6 sm:grid-cols-[1fr_1.4fr] sm:p-8"
-              >
-                <div className="flex items-center justify-center rounded-sm bg-ink-50 p-6">
-                  <Illustration className="mgim-illustration mgim-illustration--case-study" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-700">
-                    {study.industry} · {study.clientType}
-                  </p>
-                  <h2 className="mt-2 text-xl font-semibold text-ink-900">{study.title}</h2>
-                  <dl className="mt-4 space-y-3 text-sm">
-                    <div>
-                      <dt className="font-semibold text-ink-900">Herausforderung</dt>
-                      <dd className="mt-1 text-foreground-muted">{study.challenge}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-ink-900">Vorgehen</dt>
-                      <dd className="mt-1 text-foreground-muted">{study.approach}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-ink-900">Ergebnis</dt>
-                      <dd className="mt-1 text-foreground-muted">{study.result}</dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
-            );
-          })}
+        <div className="space-y-space-8">
+          {erfolge.caseStudies.map((study, i) => (
+            <article
+              key={study.id}
+              className="grid gap-space-5 border-t border-mg-blue pt-space-5 md:grid-cols-12 md:gap-space-6"
+            >
+              <div className="md:col-span-4">
+                <p
+                  aria-hidden="true"
+                  className="font-headline text-h1 font-bold text-mg-grey tabular-nums"
+                >
+                  {nr(i + 1)}
+                </p>
+                <p className="mg-label mt-space-3">{study.industry}</p>
+                <p className="mt-space-1 text-caption text-mg-grey">{study.clientType}</p>
+              </div>
+              <div className="md:col-span-8">
+                <h2 className="font-headline text-h2 font-semibold text-near-black">
+                  {study.title}
+                </h2>
+                <dl className="mt-space-5 space-y-space-5">
+                  <div>
+                    <dt className="mg-label">Herausforderung</dt>
+                    <dd className="mt-space-2 text-near-black">{study.challenge}</dd>
+                  </div>
+                  <div>
+                    <dt className="mg-label">Vorgehen</dt>
+                    <dd className="mt-space-2 text-near-black">{study.approach}</dd>
+                  </div>
+                  <div className="bg-white p-space-5 md:p-space-6 border-l-4 border-mg-blue">
+                    <dt className="mg-label !text-near-black">Ergebnis</dt>
+                    <dd className="mt-space-2 text-near-black">{study.result}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          ))}
         </div>
       </Section>
 
-      <section className="bg-ink-900 py-20 text-white">
-        <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold sm:text-3xl">{erfolge.cta.heading}</h2>
-            <p className="mt-3 max-w-xl text-ink-200">{erfolge.cta.body}</p>
-          </div>
-          <LinkButton
-            href={erfolge.cta.cta.href}
-            variant="secondary"
-            className="whitespace-nowrap border-white text-white hover:bg-white hover:text-ink-900"
-          >
-            {erfolge.cta.cta.label}
-          </LinkButton>
-        </Container>
-      </section>
+      <ClosingCta heading={erfolge.cta.heading} body={erfolge.cta.body} cta={erfolge.cta.cta} />
     </>
   );
 }
