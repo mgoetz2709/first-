@@ -18,8 +18,8 @@ Kennzahl-Beschriftungen („Interim Manager seit“, „Jahre in leitenden Posit
 2. **Domain: erledigt.** `markusgoetz.net` ist die richtige Domain; die Website nutzt sie bereits durchgehend. `.com` ging beim Umzug von Jimdo verloren. Außerhalb der Website stehen noch `.com`-Angaben: CI-Guide (Footer, E-Mail-Signatur), Visitenkarte 2017 und die Notion-Seite „MGIM Corporate Identity — Referenz“.
 3. **Namensschreibweise: erledigt.** Die Website bleibt bei „Goetz“. „Götz“ steht nur in den wörtlichen Referenz-Zitaten und bleibt dort unverändert.
 4. **Telefónica: erledigt.** Einheitlich „Telefónica“; die drei Stellen in `ueber-mich.json` sind angepasst.
-5. **AI vs. KI: erledigt.** Die Website bleibt bei „AI“. Abweichend steht „KI“ noch in: Referenz-Zitat Wehrle und Datenschutzerklärung (bleiben), Erfolge Fallbeispiel 4 („KI-Tools“), Über mich („KI-gestütztes Commercial-Platform-Programm“), Chat-Widget (`agent.json`, „KI-gestützte Demo“). Angleichen nur nach Freigabe.
-6. **KRITIS:** soll in die Branchenaufzählungen aufgenommen werden. Stellen und Formulierung zur Freigabe vorgeschlagen.
+5. **AI vs. KI: erledigt.** Die Website schreibt „AI“; Erfolge, Über mich und Chat-Widget sind angeglichen. „KI“ steht nur noch im Referenz-Zitat Wehrle und in der Datenschutzerklärung.
+6. **KRITIS: erledigt.** In Meta-Beschreibung, Startseite (Hero, Einleitung), Interim-Mandat, Über mich (Branchenfokus) und Footer ergänzt. Erfahrungsbeschreibungen und Chat-Agent unverändert.
 
 ## 4. CI-Konflikte
 
