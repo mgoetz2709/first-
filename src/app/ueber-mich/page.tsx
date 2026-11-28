@@ -70,18 +70,17 @@ export default function UeberMichPage() {
       <Section className="!pt-0">
         <SectionIntro number="01" />
         <div className="mt-space-6 grid gap-space-7 md:grid-cols-12 md:gap-space-6">
-          {/* Belegte Kennzahlen aus dem Werdegang (identisch mit der Startseite) */}
-          <div className="grid grid-cols-2 gap-space-6 md:col-span-4 md:grid-cols-1 md:content-start">
-            {home.keyNumbers.items
-              .filter((item) => !("placeholder" in item))
-              .map((item) => (
-                <KeyNumber
-                  key={item.label}
-                  value={item.value}
-                  from={"from" in item ? item.from : undefined}
-                  label={item.label}
-                />
-              ))}
+          {/* Kennzahlen aus dem Werdegang (identisch mit der Startseite) */}
+          <div className="grid grid-cols-2 gap-space-6 md:col-span-4 md:grid-cols-1 md:content-start [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1">
+            {home.keyNumbers.items.map((item) => (
+              <KeyNumber
+                key={item.label}
+                value={item.value}
+                from={"from" in item ? item.from : undefined}
+                suffix={"suffix" in item ? item.suffix : undefined}
+                label={item.label}
+              />
+            ))}
           </div>
           <div className="space-y-space-5 md:col-span-8">
             {ueberMich.bio.map((paragraph, i) => (

@@ -96,8 +96,8 @@ export default function Home() {
                 key={item.label}
                 value={item.value}
                 from={"from" in item ? item.from : undefined}
+                suffix={"suffix" in item ? item.suffix : undefined}
                 label={item.label}
-                placeholder={"placeholder" in item ? item.placeholder : undefined}
               />
             ))}
           </div>

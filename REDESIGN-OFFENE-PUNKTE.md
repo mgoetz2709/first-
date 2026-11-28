@@ -4,27 +4,25 @@ Stand: Abschluss Redesign-Branch `claude/cool-edison-2l77w4`. Regeln und Kontras
 
 ## 1. Sichtbare Platzhalter
 
-| Wo | Platzhalter | Benötigt |
-| --- | --- | --- |
-| Startseite, Kennzahlen-Zeile (`src/content/home.json` → `keyNumbers`) | `[Platzhalter: 15+ oder 25+ – Angabe klären]`, Zahl zeigt „00“ | Die verbindliche Erfahrungsangabe (siehe 3.1) |
+Keine mehr. Die Erfahrungsangabe ist geklärt: 25+ Jahre gesamt (Führung im Konzern plus 15+ Jahre als Interim Manager). Die Startseite zeigt „25+ Jahre Berufserfahrung“.
 
-Weitere Kennzahlen (z. B. Ergebnisse aus Mandaten) sind nicht angelegt, weil die Texte keine belegten Werte enthalten. Mit Zahlen von Ihnen lassen sie sich als zusätzliche Einträge in `keyNumbers` ergänzen.
+Weitere Kennzahlen (z. B. Ergebnisse aus Mandaten) sind nicht angelegt, weil die Texte keine belegten Werte enthalten. Mit Zahlen von Ihnen lassen sie sich als zusätzliche Einträge in `keyNumbers` (`src/content/home.json`) ergänzen.
 
 ## 2. Neue Mikrotexte (Freigabe erbeten)
 
 Durch das Redesign neu, in `src/content/home.json` mit `_hinweis` markiert:
 
-- Kennzahl-Beschriftungen: „Interim Manager seit“ (2011), „Jahre in leitenden Positionen bei O2/Telefónica“ (12), „Jahre Erfahrung“
+- Kennzahl-Beschriftungen: „Interim Manager seit“ (2011), „Jahre in leitenden Positionen bei O2/Telefónica“ (12), „Jahre Berufserfahrung“ (25+)
 - Abschnitts-Labels: „Prinzipien“, „Haltung“
 
-Die Werte 2011 und 12 stammen aus vorhandenen Texten (Hero-Eyebrow und Über mich). Dieselben zwei Kennzahlen stehen auch auf der Über-mich-Seite.
+Die Werte 2011 und 12 stammen aus vorhandenen Texten (Hero-Eyebrow und Über mich), 25+ aus Ihrer Klärung. Dieselben drei Kennzahlen stehen auch auf der Über-mich-Seite.
 
 ## 3. Textstellen zur Entscheidung
 
-1. **Erfahrungsangabe 15+ vs. 25+**
-   - „15+ Jahre“: `site.json` (Meta-Beschreibung), `offers.json` (Interim-Mandat), `home.json` (Einleitung „15 Jahren Erfahrung“)
-   - „25+ Jahre“: `ueber-mich.json`, `ansatz.json` (2×), `home.json` (Über-mich-Teaser)
-   - Beide Zahlen können stimmen (seit 2011 Interim Manager ≈ 15 Jahre; seit 1999 im Beruf ≈ 27 Jahre). Die Texte sagen aber nicht jedes Mal, welche Erfahrung gemeint ist.
+1. **Erfahrungsangabe (geklärt: 25+ gesamt, davon 15+ als Interim Manager).** Zwei Stellen lesen sich noch so, als wären 15 Jahre die Gesamterfahrung. Vorschläge, noch nicht umgesetzt:
+   - `site.json`, Meta-Beschreibung: „Interim Manager mit 15+ Jahren Erfahrung“ → „Interim Manager mit 25+ Jahren Berufserfahrung, davon 15+ als Interim Manager“
+   - `home.json`, Einleitung: „eine Spezialisierung, die auf 15 Jahren Erfahrung aufbaut“ → „… die auf 25+ Jahren Erfahrung aufbaut“
+   - Bereits stimmig und unverändert: `offers.json` („15+ Jahre … in Mandaten“), `ueber-mich.json` („15+ Jahre als Interim Manager (25+ Jahre …)“), `ansatz.json` (25+), Über-mich-Teaser (25+)
 2. **Domain:** Website, Sitemap und E-Mails auf `.net`; CI-Footer und Visitenkarte auf `.com`. Umgesetzt mit `.net`.
 3. **Namensschreibweise:** „Goetz“ (Site-Name, Impressum, strukturierte Daten) vs. „Götz“ (Testimonials, CI-Guide).
 4. **Telefónica / Telefonica:** beide Schreibweisen in den Texten.
