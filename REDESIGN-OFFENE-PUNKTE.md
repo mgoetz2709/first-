@@ -19,10 +19,7 @@ Die Werte 2011 und 12 stammen aus vorhandenen Texten (Hero-Eyebrow und Über mic
 
 ## 3. Textstellen zur Entscheidung
 
-1. **Erfahrungsangabe (geklärt: 25+ gesamt, davon 15+ als Interim Manager).** Zwei Stellen lesen sich noch so, als wären 15 Jahre die Gesamterfahrung. Vorschläge, noch nicht umgesetzt:
-   - `site.json`, Meta-Beschreibung: „Interim Manager mit 15+ Jahren Erfahrung“ → „Interim Manager mit 25+ Jahren Berufserfahrung, davon 15+ als Interim Manager“
-   - `home.json`, Einleitung: „eine Spezialisierung, die auf 15 Jahren Erfahrung aufbaut“ → „… die auf 25+ Jahren Erfahrung aufbaut“
-   - Bereits stimmig und unverändert: `offers.json` („15+ Jahre … in Mandaten“), `ueber-mich.json` („15+ Jahre als Interim Manager (25+ Jahre …)“), `ansatz.json` (25+), Über-mich-Teaser (25+)
+1. **Erfahrungsangabe: erledigt.** 25+ Jahre gesamt, davon 15+ als Interim Manager. Meta-Beschreibung (`site.json`) und Startseiten-Einleitung (`home.json`) sind angepasst, alle übrigen Stellen waren bereits stimmig.
 2. **Domain:** Website, Sitemap und E-Mails auf `.net`; CI-Footer und Visitenkarte auf `.com`. Umgesetzt mit `.net`.
 3. **Namensschreibweise:** „Goetz“ (Site-Name, Impressum, strukturierte Daten) vs. „Götz“ (Testimonials, CI-Guide).
 4. **Telefónica / Telefonica:** beide Schreibweisen in den Texten.
