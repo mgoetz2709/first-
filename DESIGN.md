@@ -121,3 +121,7 @@ Direkt, senior, ergebnisorientiert. Kurze Sätze, formelles „Sie“, keine Buz
 | K4 | H3 in MG Grey | Auf Light Grey 4,16:1, H3 (18–20px SemiBold) zählt nicht als „groß“ | In Highlight-Boxen H3 in Near Black |
 | K5 | Logo-Farben = MG Grey / MG Blue | Logo-Dateien enthalten `#7A7A7C` / `#1B8DC3` | Original unverändert verwendet |
 | K6 | Favicon = Monogramm allein | `icon.png` und `monogram.png` zeigen das ganze Logo verkleinert | Unverändert, Original-Monogramm fehlt |
+| K7 | Schutzzone = Höhe des „M“ | Bezogen auf das Monogramm-M (ca. 83 % der Logohöhe) bräuchte der Header ca. 100px Höhe | Header 80px, Logo 40px hoch (100px breit), ca. 20px Freiraum |
+| K8 | Nur Palettenfarben | Fehlermeldungen brauchen eine eindeutige Signalfarbe | Formularfehler in Rot (`red-700`) mit Text und `role="alert"` |
+| K9 | H1 = 32–40px | Hero-Kernaussage der Startseite bis 96px | `text-hero` nur für den H1 der Startseite |
+| K10 | Keine Verläufe, Bewegung minimal | Logoband nutzt einen Verlaufs-Maskenrand und ein Endlos-Laufband | Auf Wunsch unverändert; Animation stoppt bei reduzierter Bewegung |
