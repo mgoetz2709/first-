@@ -1,22 +1,32 @@
-import { Barlow, Inter } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
- * Typografie gemäß MGIM Corporate Identity Guide v2 (Abschnitt 03):
- * Primary/Headlines = Barlow Bold/SemiBold (Fallback Arial Bold),
- * Secondary/Body & UI = Inter Regular/Bold (Fallback Arial).
+ * Typografie gemäß MGIM CI (siehe DESIGN.md):
+ * Headlines = Barlow SemiBold/Bold, Fließtext & UI = Inter.
+ * Lokal aus dem Repository ausgeliefert (DSGVO: kein Aufruf externer Server,
+ * auch nicht beim Build). Quelle: @fontsource 5.3.0, Lizenz OFL 1.1 (src/fonts).
+ * Fallback: Arial.
  */
-export const headlineFont = Barlow({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+export const headlineFont = localFont({
+  src: [
+    { path: "../fonts/barlow-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/barlow-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-headline-family",
   display: "swap",
+  fallback: ["Arial", "Helvetica Neue", "sans-serif"],
 });
 
-export const bodyFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+export const bodyFont = localFont({
+  src: [
+    { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/inter-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-body-family",
   display: "swap",
+  fallback: ["Arial", "sans-serif"],
 });
 
 export const fontVariables = `${headlineFont.variable} ${bodyFont.variable}`;
