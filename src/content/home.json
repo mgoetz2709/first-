@@ -7,7 +7,6 @@
     "secondaryCta": { "label": "Ansatz kennenlernen", "href": "/ansatz" }
   },
   "keyNumbers": {
-    "_hinweis": "Neue Mikrotexte (Redesign), Freigabe ausstehend. Werte: 2011 = hero.eyebrow, 12 = ueber-mich.json, 25+ = Gesamterfahrung laut Inhaber (Konzern + 15+ Jahre Interim).",
     "items": [
       { "value": 2011, "from": 2000, "label": "Interim Manager seit" },
       { "value": 12, "label": "Jahre in leitenden Positionen bei O2/Telefónica" },
@@ -15,7 +14,6 @@
     ]
   },
   "sectionLabels": {
-    "_hinweis": "Neue Mikrotexte (Redesign), Freigabe ausstehend.",
     "pillars": "Prinzipien",
     "intro": "Haltung"
   },
